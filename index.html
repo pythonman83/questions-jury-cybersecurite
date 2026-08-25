@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questions du jury — Cybersécurité · Médiateur Numérique (Bloc BC02)</title>
+<meta name="description" content="Auto-évaluation « jury blanc » pour la validation du bloc BC02 « Sécuriser les pratiques numériques des publics ». 10 questions, réponses attendues au clic, seuil 70 %, bilan PDF nominatif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon.png">
+
+<script>
+  /* Applique le thème avant le rendu pour éviter tout clignotement */
+  (function(){
+    try{
+      var t=localStorage.getItem('theme');
+      if(!t){ t=window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'; }
+      document.documentElement.setAttribute('data-theme',t);
+    }catch(e){ document.documentElement.setAttribute('data-theme','dark'); }
+  })();
+</script>
+<style>
+  :root{
+    --obsidian:#0B0E13; --obsidian-2:#11151D; --obsidian-3:#171C26; --obsidian-4:#1F2531;
+    --ivory:#F4F1E8; --ivory-dim:#CDC8BA; --ivory-faint:#9A968B;
+    --gold:#E3C15A; --gold-bright:#F0D584; --gold-deep:#C69A2E;
+    --line:rgba(227,193,90,.20); --line-soft:rgba(227,193,90,.10);
+    --danger:#E88A78; --safe:#8FC79E;
+    --shadow:0 24px 60px -30px rgba(0,0,0,.85);
+    --card:#141922;
+    --maxread:52rem;
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --body:"Atkinson Hyperlegible",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+    color-scheme:dark;
+  }
+  [data-theme="light"]{
+    color-scheme:light;
+    --obsidian:#EFE9DA; --obsidian-2:#FBF8F1; --obsidian-3:#FFFFFF; --obsidian-4:#FFFFFF;
+    --ivory:#211C13; --ivory-dim:#4A4433; --ivory-faint:#5F5843;
+    --gold:#7E5C0C; --gold-bright:#7E5C0C; --gold-deep:#A07914;
+    --line:rgba(126,92,12,.34); --line-soft:rgba(126,92,12,.16);
+    --danger:#A83422; --safe:#2A7040;
+    --shadow:0 24px 50px -30px rgba(60,45,10,.28);
+    --card:#FBF8F1;
+  }
+  @media (prefers-contrast:more){
+    :root{--line:rgba(227,193,90,.42);--line-soft:rgba(227,193,90,.24);--ivory-faint:#BAB5A9}
+    [data-theme="light"]{--line:rgba(110,80,8,.55);--line-soft:rgba(110,80,8,.32);--ivory-faint:#463F2E;--gold:#6E5008;--gold-bright:#6E5008}
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--obsidian); color:var(--ivory); font-family:var(--body);
+    font-size:clamp(1.02rem,.6rem + .55vw,1.14rem); line-height:1.7;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden;
+    transition:background-color .4s ease,color .4s ease;
+  }
+  @media(prefers-reduced-motion:reduce){body{transition:none}}
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(120% 80% at 50% -10%, rgba(227,193,90,.055), transparent 60%),
+               radial-gradient(90% 60% at 100% 100%, rgba(227,193,90,.03), transparent 55%);
+  }
+  [data-theme="light"] body::before{
+    background:radial-gradient(120% 80% at 50% -10%, rgba(126,92,12,.05), transparent 60%),
+               radial-gradient(90% 60% at 100% 100%, rgba(126,92,12,.03), transparent 55%);
+  }
+  ::selection{background:var(--gold);color:var(--obsidian)}
+  a{color:var(--gold-bright);text-underline-offset:.18em}
+  *:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright));box-shadow:0 0 12px rgba(227,193,90,.5)}
+
+  .wrap{position:relative;z-index:1;max-width:66rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.4rem)}
+  .mono{font-family:var(--mono);font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--gold);display:inline-flex;align-items:center;gap:.7ch}
+  .eyebrow::before{content:"";width:1.9rem;height:1px;background:var(--gold-deep);display:inline-block}
+
+  /* ---------------- HERO ---------------- */
+  header.hero{padding:clamp(2.4rem,7vw,4rem) 0 clamp(1.6rem,4vw,2.4rem)}
+  .hero-top{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;align-items:center;font-family:var(--mono);
+    font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory-faint);
+    border-bottom:1px solid var(--line-soft);padding-bottom:1.2rem;margin-bottom:clamp(1.6rem,4vw,2.6rem)}
+  .hero-top b{color:var(--gold);font-weight:600}
+  .hero-top .dot{width:4px;height:4px;border-radius:50%;background:var(--gold-deep)}
+  h1.title{font-family:var(--serif);font-weight:700;line-height:1.02;letter-spacing:-.015em;
+    font-size:clamp(2.4rem,1.8rem + 4.4vw,4.2rem)}
+  h1.title .l2{display:block;color:var(--gold);font-style:italic;font-weight:600}
+  .subtitle{margin-top:1.3rem;font-size:clamp(1.1rem,1rem + .5vw,1.35rem);color:var(--ivory-dim);max-width:42rem;line-height:1.5}
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+  .chip{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--ivory-dim);
+    border:1px solid var(--line);border-radius:2rem;padding:.5rem .95rem;background:var(--obsidian-2);
+    display:inline-flex;gap:.6ch;align-items:center}
+  .chip b{color:var(--gold);font-weight:600}
+
+  .posture{margin-top:clamp(1.8rem,4vw,2.4rem);border:1px solid var(--line);border-radius:14px;
+    background:linear-gradient(180deg,var(--obsidian-2),var(--obsidian));padding:clamp(1.2rem,3vw,1.7rem) clamp(1.2rem,3vw,1.9rem);position:relative;overflow:hidden}
+  .posture::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--gold-deep),var(--gold))}
+  .posture .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.55rem}
+  .posture p{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,1rem + .7vw,1.45rem);line-height:1.45;color:var(--ivory)}
+
+  section{padding:clamp(2rem,5vw,3rem) 0;position:relative}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);border:0;margin:0 auto;max-width:66rem}
+  .sec-head{margin-bottom:clamp(1.4rem,3vw,2rem)}
+  .sec-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,1.3rem + 1.4vw,2.3rem);line-height:1.1;margin-top:.6rem;letter-spacing:-.01em}
+  .sec-head p{margin-top:.6rem;color:var(--ivory-dim);max-width:44rem}
+
+  /* ---------------- IDENTITÉ ---------------- */
+  .id-card{display:grid;gap:1rem;grid-template-columns:1fr;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:clamp(1.2rem,3vw,1.7rem);box-shadow:var(--shadow)}
+  @media(min-width:720px){.id-card{grid-template-columns:1.4fr .9fr;align-items:end}}
+  .fld label{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+  .fld input{width:100%;font-family:var(--body);font-size:1.1rem;color:var(--ivory);background:var(--obsidian-3);
+    border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem}
+  .fld input::placeholder{color:var(--ivory-faint)}
+  .id-note{font-size:.86rem;color:var(--ivory-faint);line-height:1.5}
+
+  /* ---------------- QUESTIONS ---------------- */
+  .q-list{display:grid;gap:1rem}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+  .q-btn{width:100%;text-align:left;background:transparent;border:0;cursor:pointer;color:var(--ivory);
+    display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:flex-start;padding:clamp(1.1rem,2.6vw,1.5rem)}
+  .q-num{font-family:var(--serif);font-weight:800;font-size:1.9rem;line-height:1;color:transparent;
+    -webkit-text-stroke:1.3px var(--gold-deep);min-width:2ch}
+  .q-txt{font-family:var(--serif);font-weight:600;font-size:clamp(1.08rem,1rem + .5vw,1.28rem);line-height:1.35;padding-top:.15rem}
+  .q-theme{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.5rem}
+  .q-toggle{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ivory-faint);
+    border:1px solid var(--line);border-radius:2rem;padding:.4rem .7rem;white-space:nowrap;display:inline-flex;align-items:center;gap:.5ch;align-self:center;transition:color .2s,border-color .2s}
+  .q-btn:hover .q-toggle{color:var(--gold);border-color:var(--gold-deep)}
+  .q-toggle .chev{transition:transform .25s ease}
+  .q[data-open="1"] .q-toggle .chev{transform:rotate(180deg)}
+  @media(prefers-reduced-motion:reduce){.q-toggle .chev{transition:none}}
+
+  .q-body{display:none;padding:0 clamp(1.1rem,2.6vw,1.5rem) clamp(1.1rem,2.6vw,1.5rem);
+    border-top:1px solid var(--line-soft)}
+  .q[data-open="1"] .q-body{display:block}
+  .q-body .lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--safe);font-weight:600;margin:1.1rem 0 .7rem;display:inline-block}
+  .q-body ul{list-style:none}
+  .q-body li{position:relative;padding-left:1.6rem;margin:.6rem 0;color:var(--ivory-dim);line-height:1.55}
+  .q-body li::before{content:"";position:absolute;left:.1rem;top:.62em;width:.5rem;height:.5rem;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--line-soft)}
+
+  .q-rate{margin-top:1.3rem;padding-top:1.1rem;border-top:1px dashed var(--line-soft)}
+  .q-rate .rlbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ivory-faint);margin-bottom:.7rem;display:block}
+  .rate-grp{display:flex;flex-wrap:wrap;gap:.55rem}
+  .rate-btn{font-family:var(--body);font-size:.92rem;font-weight:700;cursor:pointer;color:var(--ivory-dim);
+    background:transparent;border:1.5px solid var(--line);border-radius:2rem;padding:.6rem 1.1rem;min-height:44px;
+    display:inline-flex;align-items:center;gap:.6ch;transition:background .18s,border-color .18s,color .18s}
+  .rate-btn:hover{border-color:var(--gold-deep);color:var(--ivory)}
+  .rate-btn .rd{width:.7rem;height:.7rem;border-radius:50%;border:2px solid currentColor;display:inline-block}
+  .rate-btn.active .rd{background:#0B0E13;border-color:#0B0E13}
+  .rate-btn.active[data-level="1"]{background:#8FC79E;color:#0B0E13;border-color:#8FC79E}
+  .rate-btn.active[data-level="0.5"]{background:#E3C15A;color:#0B0E13;border-color:#E3C15A}
+  .rate-btn.active[data-level="0"]{background:#E88A78;color:#0B0E13;border-color:#E88A78}
+
+  /* ---------------- SCORE ---------------- */
+  .score-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(1.3rem,3vw,2rem);box-shadow:var(--shadow)}
+  .score-top{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;justify-content:space-between}
+  .score-big{font-family:var(--serif);font-weight:800;font-size:clamp(3rem,2rem + 5vw,4.6rem);line-height:.95;color:var(--gold)}
+  .score-big small{font-size:.4em;font-weight:600}
+  .score-lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory-faint);margin-top:.4rem}
+  .verdict{font-family:var(--mono);font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:.7rem 1.2rem;border-radius:2rem;display:inline-flex;align-items:center;gap:.7ch}
+  .verdict.ok{background:#8FC79E;color:#0B0E13}
+  .verdict.ko{background:#E88A78;color:#0B0E13}
+  .verdict.wait{background:transparent;border:1px solid var(--line);color:var(--ivory-faint)}
+
+  .gauge{margin-top:1.6rem}
+  .gauge-track{position:relative;height:14px;border-radius:2rem;background:var(--obsidian-3);border:1px solid var(--line-soft);overflow:hidden}
+  .gauge-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2rem;background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright));transition:width .5s ease}
+  [data-pass="1"] .gauge-fill{background:linear-gradient(90deg,#4F8A63,#8FC79E)}
+  @media(prefers-reduced-motion:reduce){.gauge-fill{transition:none}}
+  .gauge-mark{position:absolute;top:-5px;bottom:-5px;left:70%;width:2px;background:var(--ivory)}
+  .gauge-scale{display:flex;justify-content:space-between;margin-top:.5rem;font-family:var(--mono);font-size:.68rem;color:var(--ivory-faint)}
+  .gauge-70{color:var(--gold);font-weight:600}
+
+  .score-meta{margin-top:1.3rem;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:var(--ivory-faint)}
+  .score-meta b{color:var(--gold)}
+
+  .bilan{display:grid;gap:1rem;grid-template-columns:1fr;margin-top:1.4rem}
+  @media(min-width:720px){.bilan{grid-template-columns:1fr 1fr}}
+  .bcol{background:var(--obsidian-2);border:1px solid var(--line-soft);border-radius:14px;padding:1.1rem 1.2rem}
+  .bcol h3{font-family:var(--serif);font-size:1.15rem;margin-bottom:.7rem;display:flex;align-items:center;gap:.6ch}
+  .bcol h3 .d{width:.6rem;height:.6rem;border-radius:50%;flex:none}
+  .bcol.forts h3 .d{background:var(--safe)}
+  .bcol.revoir h3 .d{background:var(--gold)}
+  .bcol ul{list-style:none;font-size:.94rem}
+  .bcol li{padding-left:1.1rem;position:relative;margin:.5rem 0;color:var(--ivory-dim);line-height:1.45}
+  .bcol li::before{content:"›";position:absolute;left:0;color:var(--gold);font-weight:700}
+  .bcol .empty{color:var(--ivory-faint);font-style:italic}
+
+  .actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.6rem;align-items:center}
+  .btn{font-family:var(--body);font-weight:700;font-size:1rem;cursor:pointer;border-radius:2rem;padding:.9rem 1.6rem;min-height:48px;
+    display:inline-flex;align-items:center;gap:.7ch;border:1.5px solid transparent;transition:transform .12s ease,filter .2s ease,background .2s,color .2s}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--gold);color:var(--obsidian);border-color:var(--gold)}
+  .btn-primary:hover{filter:brightness(1.06)}
+  .btn-primary:disabled{opacity:.45;cursor:not-allowed;filter:none}
+  .btn-ghost{background:transparent;color:var(--gold);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--gold-deep)}
+  .hint{font-size:.86rem;color:var(--ivory-faint)}
+  .hint.warn{color:var(--danger)}
+
+  footer{border-top:1px solid var(--line);padding:clamp(2.2rem,5vw,3rem) 0 3rem;margin-top:2rem;position:relative;z-index:1}
+  .foot-grid{display:grid;gap:1.4rem;grid-template-columns:1fr}
+  @media(min-width:760px){.foot-grid{grid-template-columns:1.4fr 1fr}}
+  .foot-brand{font-family:var(--serif);font-size:1.3rem;font-weight:700}
+  .foot-brand .dot{color:var(--gold)}
+  .foot-note{font-size:.86rem;color:var(--ivory-faint);max-width:34rem;line-height:1.6;margin-top:.7rem}
+  .foot-meta{font-family:var(--mono);font-size:.76rem;letter-spacing:.05em;color:var(--ivory-faint);line-height:1.9}
+  .foot-meta b{color:var(--ivory-dim);font-weight:600}
+
+  /* skip link */
+  .skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--obsidian);padding:.6rem 1rem;font-family:var(--mono);font-size:.8rem;z-index:99;border-radius:0 0 8px 0}
+  [data-theme="light"] .skip{background:#7E5C0C;color:#FBF6EA}
+  .skip:focus{left:0}
+
+  /* Bascule thème */
+  .theme-toggle{position:fixed;top:.85rem;right:.85rem;z-index:70;display:inline-flex;align-items:center;gap:.55ch;
+    min-height:44px;padding:.55rem .95rem;font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold);background:var(--obsidian-2);border:1px solid var(--line);border-radius:2rem;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    box-shadow:0 6px 20px -12px rgba(0,0,0,.6);transition:background .25s,border-color .25s,color .25s,transform .15s}
+  .theme-toggle:hover{border-color:var(--gold-deep);background:var(--obsidian-3)}
+  .theme-toggle:active{transform:translateY(1px)}
+  .theme-toggle svg{width:1.1rem;height:1.1rem;flex:none}
+  .theme-toggle .tt-label{white-space:nowrap}
+  .theme-toggle .i-moon{display:none}
+  [data-theme="light"] .theme-toggle .i-sun{display:none}
+  [data-theme="light"] .theme-toggle .i-moon{display:inline}
+
+  /* Réglage taille du texte */
+  .text-size{position:fixed;left:.85rem;top:.85rem;z-index:70;display:inline-flex;align-items:center;gap:.35rem;
+    padding:.4rem;background:var(--obsidian-2);border:1px solid var(--line);border-radius:2rem;box-shadow:0 8px 24px -12px rgba(0,0,0,.7)}
+  .text-size button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 .55rem;
+    font-family:var(--mono);font-weight:600;line-height:1;color:var(--gold);background:transparent;border:1px solid var(--line);border-radius:1.4rem;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,color .2s,transform .12s}
+  .text-size .ts-minus{font-size:16px}.text-size .ts-reset{font-size:12px;letter-spacing:.05em;text-transform:uppercase}.text-size .ts-plus{font-size:20px}
+  .text-size button:hover{background:var(--obsidian-3);border-color:var(--gold-deep);color:var(--gold-bright)}
+  .text-size button:active{transform:translateY(1px)}
+  .text-size button:disabled{opacity:.4;cursor:not-allowed}
+  .text-size .ts-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  @media (prefers-contrast:more){.theme-toggle,.text-size,.text-size button{border-width:2px}}
+  @media(prefers-reduced-motion:reduce){.text-size button,.theme-toggle{transition:background .2s,border-color .2s,color .2s}.text-size button:active,.theme-toggle:active{transform:none}}
+  @media(max-width:560px){.theme-toggle .tt-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.theme-toggle{padding:.6rem;min-width:44px;justify-content:center}}
+
+  /* Retour haut de page */
+  .back-to-top{position:fixed;right:.85rem;bottom:.85rem;z-index:65;display:inline-flex;align-items:center;justify-content:center;
+    width:48px;height:48px;color:var(--gold);background:var(--obsidian-2);border:1px solid var(--line);border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    box-shadow:0 8px 24px -12px rgba(0,0,0,.7);opacity:0;visibility:hidden;transform:translateY(12px) scale(.92);
+    transition:opacity .3s,transform .3s,visibility .3s,background .25s,border-color .25s,color .25s}
+  .back-to-top.is-visible{opacity:1;visibility:visible;transform:none}
+  .back-to-top:hover{color:var(--gold-bright);background:var(--obsidian-3);border-color:var(--gold-deep);transform:translateY(-2px)}
+  .back-to-top svg{width:1.35rem;height:1.35rem;flex:none}
+  @media (prefers-contrast:more){.back-to-top{border-width:2px}}
+  @media (prefers-reduced-motion:reduce){.back-to-top{transition:opacity .2s,visibility .2s}.back-to-top.is-visible,.back-to-top:hover{transform:none}}
+
+  /* Petits écrans : dégager le haut sous les boutons */
+  @media (max-width:1024px){body{padding-top:5rem}}
+  @media (max-width:560px){body{padding-top:4.75rem}}
+
+  /* Barre de défilement dorée (Chrome / WebKit) */
+  @supports selector(::-webkit-scrollbar){html{overflow-y:scroll}}
+  ::-webkit-scrollbar{width:14px;height:14px}
+  ::-webkit-scrollbar-track{background:var(--obsidian-2);border-left:1px solid var(--line-soft)}
+  ::-webkit-scrollbar-thumb{min-height:100px;background:linear-gradient(180deg,var(--gold-deep),var(--gold-bright));border:3px solid var(--obsidian-2);border-radius:2rem;background-clip:padding-box}
+  ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--gold),var(--gold-bright))}
+  ::-webkit-scrollbar-corner{background:var(--obsidian-2)}
+  @media (prefers-contrast:more){::-webkit-scrollbar-track{background:var(--obsidian)}::-webkit-scrollbar-thumb{background:var(--gold-bright);border-width:2px}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#questions">Aller aux questions</a>
+
+<div class="text-size" role="group" aria-label="Ajuster la taille du texte">
+  <button id="tsDec" class="ts-minus" type="button" aria-label="Diminuer la taille du texte" title="Diminuer le texte">A&#8722;</button>
+  <button id="tsReset" class="ts-reset" type="button" aria-label="Rétablir la taille du texte par défaut" title="Taille par défaut">A</button>
+  <button id="tsInc" class="ts-plus" type="button" aria-label="Augmenter la taille du texte" title="Augmenter le texte">A+</button>
+  <span id="tsStatus" class="ts-status" role="status" aria-live="polite"></span>
+</div>
+
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="Passer en mode clair">
+  <svg class="i-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.1" y1="5.1" x2="6.8" y2="6.8"/><line x1="17.2" y1="17.2" x2="18.9" y2="18.9"/><line x1="18.9" y1="5.1" x2="17.2" y2="6.8"/><line x1="6.8" y1="17.2" x2="5.1" y2="18.9"/></g></svg>
+  <svg class="i-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a.6.6 0 0 0-.8-.75A9 9 0 1 0 20.75 15.3a.6.6 0 0 0-.75-.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+  <span class="tt-label">Mode clair</span>
+</button>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span>Centre de formation <b>MODE 83</b></span><span class="dot"></span>
+      <span>Titre pro <b>Médiateur Numérique</b></span><span class="dot"></span>
+      <span><b>RNCP 40695</b> · Bloc BC02</span><span class="dot"></span>
+      <span>Édition <script>document.write(new Date().getFullYear())</script></span>
+    </div>
+    <span class="eyebrow">Auto-évaluation · Jury blanc</span>
+    <h1 class="title">Les questions du jury
+      <span class="l2">Cybersécurité &amp; médiation numérique</span>
+    </h1>
+    <p class="subtitle">Dix questions que le jury peut poser pour valider le bloc <br> <b>« Sécuriser les pratiques numériques des publics »</b>. <br>Entraînez-vous, révélez la réponse attendue, auto-évaluez-vous, puis générez votre bilan nominatif.</p>
+    <div class="chips">
+      <span class="chip"><b>10</b> questions</span>
+      <span class="chip">Seuil de réussite <b>70 %</b></span>
+      <span class="chip">Réponses attendues <b>au clic</b></span>
+      <span class="chip">Bilan <b>PDF</b> nominatif</span>
+    </div>
+    <div class="posture">
+      <span class="k">Esprit de l'exercice</span>
+      <p>« On ne récite pas : on montre une posture. Pour chaque question, formulez votre réponse à voix haute comme devant le jury, puis comparez-la à la réponse attendue. »</p>
+    </div>
+  </div>
+</header>
+
+<hr class="rule">
+
+<!-- ================= IDENTITÉ ================= -->
+<section id="identite">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Étape 1</span>
+      <h2>Votre identité</h2>
+      <p>Le bilan PDF sera édité à votre nom. Renseignez-le avant de commencer — il reste sur votre appareil et n'est envoyé nulle part.</p>
+    </div>
+    <div class="id-card">
+      <div class="fld">
+        <label for="candidateName">Prénom et nom du candidat·e</label>
+        <input id="candidateName" type="text" autocomplete="name" placeholder="ex. Camille Martin" aria-describedby="idNote">
+      </div>
+      <p class="id-note" id="idNote">Astuce : évaluez chaque question honnêtement. Le but n'est pas d'avoir « tout bon » mais de repérer ce qui reste à consolider avant le vrai passage.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ================= QUESTIONS ================= -->
+<section id="questions">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Étape 2</span>
+      <h2>Les 10 questions du jury</h2>
+      <p>Cliquez sur une question pour afficher la <b>réponse attendue</b>, puis auto-évaluez-vous : <b>Acquis</b> (1 pt), <b>Partiellement</b> (0,5 pt) ou <b>À revoir</b> (0 pt).</p>
+    </div>
+    <div class="q-list" id="qList"></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ================= SCORE / BILAN ================= -->
+<section id="bilan">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Étape 3</span>
+      <h2>Votre bilan</h2>
+      <p>Le score se met à jour en direct. Une fois les 10 questions évaluées et votre nom renseigné, générez le PDF premium.</p>
+    </div>
+    <div class="score-card" id="scoreCard" data-pass="0">
+      <div class="score-top">
+        <div>
+          <div class="score-big"><span id="scorePct">0</span><small> %</small></div>
+          <div class="score-lbl">Score global</div>
+        </div>
+        <div id="verdict" class="verdict wait">Complétez les 10 questions</div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-track"><div class="gauge-fill" id="gaugeFill"></div><div class="gauge-mark" title="Seuil 70 %"></div></div>
+        <div class="gauge-scale"><span>0 %</span><span class="gauge-70">Seuil 70 %</span><span>100 %</span></div>
+      </div>
+      <div class="score-meta">
+        <span>Questions évaluées : <b id="ratedCount">0</b> / 10</span>
+        <span>Points : <b id="pointSum">0</b> / 10</span>
+        <span>Seuil : <b>7 / 10</b></span>
+      </div>
+
+      <div class="bilan">
+        <div class="bcol forts">
+          <h3><span class="d"></span>Points forts</h3>
+          <ul id="listForts"><li class="empty">À compléter…</li></ul>
+        </div>
+        <div class="bcol revoir">
+          <h3><span class="d"></span>Points à revoir</h3>
+          <ul id="listRevoir"><li class="empty">À compléter…</li></ul>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="genPdf" class="btn btn-primary" type="button" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          Générer mon bilan (PDF)
+        </button>
+        <button id="resetAll" class="btn btn-ghost" type="button">Réinitialiser</button>
+        <span class="hint" id="genHint" role="status" aria-live="polite">Renseignez votre nom et évaluez les 10 questions pour activer le PDF.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Obsidienne <span class="dot">&amp;</span> Or</div>
+        <p class="foot-note">Outil d'entraînement à la soutenance pour les candidat·es au titre Médiateur Numérique. Il vise l'activité « sensibilisation et prévention des risques numériques » du bloc BC02. Auto-évaluation à visée pédagogique : elle ne préjuge pas de la décision du jury.</p>
+      </div>
+      <div class="foot-meta">
+        <b>Centre de formation MODE 83</b><br>
+        Draguignan (Var)<br>
+        Titre pro Médiateur Numérique<br>
+        <b>RNCP 40695</b> · Bloc BC02<br>
+        Seuil de réussite : 70 %<br>
+        Édition 2026
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" class="back-to-top" type="button" aria-label="Revenir en haut de la page" title="Haut de page">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M6 12l6-6 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+"use strict";
+
+/* ---------------- Données : 10 questions du jury ---------------- */
+var QUESTIONS = [
+  { theme:"Posture : accompagner sans faire à la place",
+    q:"En tant que médiateur, que signifie « accompagner sans faire à la place » lorsque vous aidez un usager à sécuriser ses comptes ?",
+    a:["L'usager garde la main sur son appareil : je guide et j'explique, mais je ne saisis jamais ses mots de passe à sa place.",
+       "L'objectif est l'autonomie durable, pas la dépendance.",
+       "Je verbalise chaque étape pour que la personne puisse la refaire seule.",
+       "Je ne demande jamais l'identifiant ni le mot de passe de l'usager."],
+    tip:"Revoir la posture d'autonomisation : montrer, faire faire, laisser faire — sans prendre le contrôle de l'appareil." },
+
+  { theme:"Diagnostic des besoins du public",
+    q:"Comment identifiez-vous les besoins de sensibilisation à la cybersécurité de votre public avant de concevoir un atelier ?",
+    a:["Observation lors des accompagnements individuels, échanges et questionnaire de positionnement.",
+       "Repérage des situations récurrentes : arnaques reçues, mots de passe faibles, peur du numérique.",
+       "Prise en compte du profil : seniors, jeunes, personnes en situation de handicap, allophones.",
+       "Traduction des besoins réels en objectifs pédagogiques formulés en « capable de »."],
+    tip:"Formaliser un recueil de besoins (observation + questionnaire) et en déduire des objectifs opérationnels." },
+
+  { theme:"Adaptation aux publics & accessibilité",
+    q:"Comment adaptez-vous votre atelier à un public malvoyant, âgé ou en difficulté avec la langue française ?",
+    a:["Supports en gros caractères, forts contrastes, police lisible et oralisation des contenus.",
+       "Langage clair (FALC) : phrases courtes, pas de jargon, sigles systématiquement expliqués.",
+       "Rythme adapté, pauses, reformulation et répétition des gestes.",
+       "Multi-supports (papier + smartphone) et apprentissage par la manipulation concrète."],
+    tip:"Réviser les principes d'accessibilité : contrastes, gros caractères, FALC, rythme, supports multiples." },
+
+  { theme:"Mots de passe & gestionnaire",
+    q:"Quels conseils donnez-vous sur les mots de passe, et comment les rendez-vous à la fois solides et mémorisables ?",
+    a:["La phrase de passe : plusieurs mots sans lien, longue et facile à retenir.",
+       "Un mot de passe unique par compte sensible.",
+       "Le recours à un gestionnaire de mots de passe (un seul mot de passe maître à mémoriser).",
+       "Ne jamais réutiliser ni partager ses mots de passe ; se méfier des pense-bêtes visibles."],
+    tip:"Maîtriser la notion de phrase de passe et l'usage d'un gestionnaire de mots de passe." },
+
+  { theme:"Repérer l'hameçonnage",
+    q:"Quels indices apprenez-vous à repérer pour identifier un message d'hameçonnage (mail ou SMS) ?",
+    a:["Un expéditeur douteux dont l'adresse ne correspond pas à l'organisme annoncé.",
+       "Un sentiment d'urgence, une menace ou un gain inattendu.",
+       "Des liens ou pièces jointes suspects : survoler le lien avant tout clic.",
+       "Des fautes, une formulation impersonnelle, une demande de données confidentielles.",
+       "Le réflexe : ne pas cliquer et vérifier par un autre canal officiel."],
+    tip:"Lister les signaux d'alerte de l'hameçonnage et le réflexe de vérification par un canal officiel." },
+
+  { theme:"Double authentification (2FA)",
+    q:"Comment expliquez-vous la double authentification à un grand débutant, et pourquoi la recommandez-vous ?",
+    a:["Une image simple : une seconde serrure qui s'ajoute au mot de passe.",
+       "Un code reçu (SMS ou application) confirme que c'est bien vous qui vous connectez.",
+       "Même si le mot de passe est volé, le compte reste protégé.",
+       "Préférer une application d'authentification au SMS lorsque c'est possible."],
+    tip:"Savoir vulgariser la 2FA (image de la seconde serrure) et guider son activation pas à pas." },
+
+  { theme:"Conduite en cas d'incident & orientation",
+    q:"Un usager pense avoir été piraté ou victime d'une arnaque. Quelle conduite lui faites-vous adopter et vers quels services l'orientez-vous ?",
+    a:["Rassurer et ne pas culpabiliser ; agir vite et avec méthode.",
+       "Changer les mots de passe concernés depuis un appareil sain et activer la 2FA.",
+       "Conserver les preuves ; signaler et, si besoin, déposer plainte ; faire opposition en cas de paiement.",
+       "Orienter vers cybermalveillance.gouv.fr / 17Cyber ; 3018 (cyberharcèlement), 33700 (SMS frauduleux), signal-spam.fr."],
+    tip:"Mémoriser la marche à suivre et les services officiels : cybermalveillance.gouv.fr / 17Cyber, 3018, 33700." },
+
+  { theme:"Données personnelles & RGPD",
+    q:"Comment sensibilisez-vous vos publics aux données personnelles et au RGPD sans les noyer sous la théorie ?",
+    a:["Partir du concret : ce qu'est une donnée personnelle (nom, localisation, photo, historique).",
+       "La notion de traces laissées et de consentement : « qui voit quoi ? ».",
+       "Les droits clés simplifiés (accès, rectification, effacement) et les réglages de confidentialité.",
+       "Éviter le juridique : privilégier des cas d'usage du quotidien."],
+    tip:"Vulgariser la donnée personnelle et les droits RGPD à partir de cas concrets, sans jargon juridique." },
+
+  { theme:"Posture déontologique & limites",
+    q:"Face à une personne victime d'une arnaque, quelle est votre posture, et quelles sont vos limites (ce que vous ne faites pas) ?",
+    a:["Écoute, bienveillance, non-jugement et confidentialité.",
+       "Neutralité : j'informe et j'oriente, je ne me substitue pas à un professionnel (banque, police, juriste).",
+       "Je ne réalise pas d'actes à la place de l'usager (paiements, plaintes) et je ne demande pas ses identifiants.",
+       "Connaître ses limites et savoir orienter vers le bon interlocuteur."],
+    tip:"Clarifier le cadre déontologique : confidentialité, non-substitution aux professionnels, orientation." },
+
+  { theme:"Évaluation & amélioration de l'atelier",
+    q:"Comment évaluez-vous l'efficacité de votre atelier et comment l'améliorez-vous dans la durée ?",
+    a:["Évaluer les acquis (quiz, geste refait), la satisfaction (ressenti, questionnaire) et l'impact (suivi à distance).",
+       "Recueillir des verbatims et des indicateurs simples.",
+       "Mener une analyse réflexive : points forts et axes d'amélioration.",
+       "Ajuster : rythme, supports, séance de niveau 2, suivi renforcé."],
+    tip:"Structurer l'évaluation à 3 niveaux (acquis / satisfaction / impact) et en tirer un plan d'amélioration." }
+];
+
+/* ---------------- Rendu des questions ---------------- */
+var rating = {};                 // { index : 1 | 0.5 | 0 }
+var qList = document.getElementById('qList');
+
+QUESTIONS.forEach(function(item, i){
+  var card = document.createElement('article');
+  card.className = 'q'; card.setAttribute('data-open','0');
+
+  var bodyId = 'qbody-'+i;
+  var num = String(i+1).padStart(2,'0');
+
+  var btn = document.createElement('button');
+  btn.className = 'q-btn'; btn.type = 'button';
+  btn.setAttribute('aria-expanded','false');
+  btn.setAttribute('aria-controls', bodyId);
+  btn.innerHTML =
+    '<span class="q-num" aria-hidden="true">'+num+'</span>'+
+    '<span class="q-txt"><span class="q-theme">'+item.theme+'</span>'+item.q+'</span>'+
+    '<span class="q-toggle">Reponse <span class="chev" aria-hidden="true">▾</span></span>';
+
+  var body = document.createElement('div');
+  body.className = 'q-body'; body.id = bodyId;
+  var lis = item.a.map(function(t){ return '<li>'+t+'</li>'; }).join('');
+  body.innerHTML =
+    '<span class="lbl">Reponse attendue par le jury</span>'+
+    '<ul>'+lis+'</ul>'+
+    '<div class="q-rate">'+
+      '<span class="rlbl">Votre auto-evaluation</span>'+
+      '<div class="rate-grp" role="group" aria-label="Auto-evaluation de la question '+(i+1)+'">'+
+        '<button class="rate-btn" type="button" data-level="1"   data-q="'+i+'"><span class="rd" aria-hidden="true"></span>Acquis · 1 pt</button>'+
+        '<button class="rate-btn" type="button" data-level="0.5" data-q="'+i+'"><span class="rd" aria-hidden="true"></span>Partiellement · 0,5 pt</button>'+
+        '<button class="rate-btn" type="button" data-level="0"   data-q="'+i+'"><span class="rd" aria-hidden="true"></span>A revoir · 0 pt</button>'+
+      '</div>'+
+    '</div>';
+
+  btn.addEventListener('click', function(){
+    var open = card.getAttribute('data-open')==='1';
+    card.setAttribute('data-open', open?'0':'1');
+    btn.setAttribute('aria-expanded', open?'false':'true');
+  });
+
+  card.appendChild(btn); card.appendChild(body); qList.appendChild(card);
+});
+
+/* Notation */
+document.querySelectorAll('.rate-btn').forEach(function(b){
+  b.addEventListener('click', function(){
+    var qi = +b.getAttribute('data-q');
+    var lvl = parseFloat(b.getAttribute('data-level'));
+    b.closest('.rate-grp').querySelectorAll('.rate-btn').forEach(function(x){
+      x.classList.remove('active'); x.setAttribute('aria-pressed','false');
+    });
+    b.classList.add('active'); b.setAttribute('aria-pressed','true');
+    rating[qi] = lvl;
+    updateScore();
+  });
+});
+
+/* ---------------- Score & bilan en direct ---------------- */
+var elPct=document.getElementById('scorePct'), elFill=document.getElementById('gaugeFill'),
+    elRated=document.getElementById('ratedCount'), elSum=document.getElementById('pointSum'),
+    elVerdict=document.getElementById('verdict'), elCard=document.getElementById('scoreCard'),
+    elForts=document.getElementById('listForts'), elRevoir=document.getElementById('listRevoir'),
+    elGen=document.getElementById('genPdf'), elHint=document.getElementById('genHint'),
+    elName=document.getElementById('candidateName');
+
+function currentState(){
+  var sum=0, rated=0;
+  for(var i=0;i<QUESTIONS.length;i++){
+    if(rating.hasOwnProperty(i)){ rated++; sum+=rating[i]; }
+  }
+  var pct=Math.round(sum/QUESTIONS.length*100);
+  return { sum:sum, rated:rated, pct:pct, pass:pct>=70, complete:rated===QUESTIONS.length };
+}
+
+function buildBilan(){
+  var forts=[], revoir=[];
+  for(var i=0;i<QUESTIONS.length;i++){
+    if(!rating.hasOwnProperty(i)) continue;
+    if(rating[i]===1) forts.push(QUESTIONS[i].theme);
+    else revoir.push({ theme:QUESTIONS[i].theme, tip:QUESTIONS[i].tip, lvl:rating[i] });
+  }
+  return { forts:forts, revoir:revoir };
+}
+
+function updateScore(){
+  var st=currentState();
+  elPct.textContent=st.pct;
+  elFill.style.width=st.pct+'%';
+  elRated.textContent=st.rated;
+  elSum.textContent=String(st.sum).replace('.',',');
+  elCard.setAttribute('data-pass', st.pass?'1':'0');
+
+  if(!st.complete){
+    elVerdict.className='verdict wait';
+    elVerdict.textContent='Encore '+(QUESTIONS.length-st.rated)+' question'+((QUESTIONS.length-st.rated)>1?'s':'');
+  }else if(st.pass){
+    elVerdict.className='verdict ok'; elVerdict.textContent='✓ Seuil atteint — '+st.pct+' %';
+  }else{
+    elVerdict.className='verdict ko'; elVerdict.textContent='À consolider — '+st.pct+' %';
+  }
+
+  var b=buildBilan();
+  elForts.innerHTML = b.forts.length
+    ? b.forts.map(function(t){return '<li>'+t+'</li>';}).join('')
+    : '<li class="empty">Aucun item « Acquis » pour le moment.</li>';
+  elRevoir.innerHTML = b.revoir.length
+    ? b.revoir.map(function(o){return '<li>'+o.theme+'</li>';}).join('')
+    : '<li class="empty">Rien a revoir — beau parcours&nbsp;!</li>';
+
+  var nameOK = elName.value.trim().length>0;
+  elGen.disabled = !(st.complete && nameOK);
+  if(elGen.disabled){
+    elHint.className='hint';
+    if(!nameOK && !st.complete) elHint.textContent='Renseignez votre nom et evaluez les 10 questions pour activer le PDF.';
+    else if(!nameOK) elHint.textContent='Renseignez votre nom pour activer le PDF.';
+    else elHint.textContent='Il reste '+(QUESTIONS.length-st.rated)+' question(s) a evaluer.';
+  }else{
+    elHint.className='hint'; elHint.textContent='Tout est pret : generez votre bilan PDF.';
+  }
+}
+elName.addEventListener('input', updateScore);
+updateScore();
+
+/* Réinitialiser */
+document.getElementById('resetAll').addEventListener('click', function(){
+  rating={};
+  document.querySelectorAll('.rate-btn.active').forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+  document.querySelectorAll('.q[data-open="1"]').forEach(function(c){ c.setAttribute('data-open','0'); c.querySelector('.q-btn').setAttribute('aria-expanded','false'); });
+  updateScore();
+  document.getElementById('identite').scrollIntoView({behavior:'smooth'});
+});
+
+/* ---------------- Génération du PDF premium ---------------- */
+function hx(a){return a;} // helper lisibilité
+document.getElementById('genPdf').addEventListener('click', function(){
+  if(!window.jspdf){ alert("La librairie PDF n'a pas pu se charger. Verifiez votre connexion et reessayez."); return; }
+  var st=currentState(); if(!st.complete || !elName.value.trim()) return;
+  var name=elName.value.trim();
+  var b=buildBilan();
+  var dateStr=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+
+  var jsPDF=window.jspdf.jsPDF;
+  var doc=new jsPDF({unit:'pt',format:'a4'});
+  var W=doc.internal.pageSize.getWidth(), H=doc.internal.pageSize.getHeight(), M=48;
+  var GW=W-2*M;
+
+  // Palette (RGB)
+  var OBS=[11,14,19], OBS3=[31,37,49], IVORY=[244,241,232], DIM=[205,200,186],
+      FAINT=[154,150,139], GOLD=[227,193,90], GOLDB=[240,213,132], GREEN=[143,199,158], RED=[232,138,120];
+  function bgpage(){ doc.setFillColor(OBS[0],OBS[1],OBS[2]); doc.rect(0,0,W,H,'F'); }
+  function col(c){ doc.setTextColor(c[0],c[1],c[2]); }
+  function fill(c){ doc.setFillColor(c[0],c[1],c[2]); }
+  function draw(c){ doc.setDrawColor(c[0],c[1],c[2]); }
+  bgpage();
+
+  var y=M+14;
+  // Eyebrow
+  doc.setFont('helvetica','bold'); doc.setFontSize(9); col(GOLD); doc.setCharSpace(2.4);
+  doc.text('AUTO-ÉVALUATION — JURY BLANC', M, y); doc.setCharSpace(0);
+  y+=24;
+  // Titre
+  doc.setFont('times','bold'); doc.setFontSize(28); col(IVORY);
+  doc.text('Bilan de préparation', M, y);
+  y+=18;
+  doc.setFont('helvetica','normal'); doc.setFontSize(10.5); col(DIM);
+  doc.text('Cybersécurité · Sécuriser les pratiques numériques des publics', M, y);
+  y+=16;
+  draw(GOLD); doc.setLineWidth(0.8); doc.line(M,y,W-M,y);
+  y+=26;
+
+  // Candidat + date
+  doc.setFont('helvetica','normal'); doc.setFontSize(9.5); col(FAINT); doc.setCharSpace(1.2);
+  doc.text('CANDIDAT·E', M, y); doc.setCharSpace(0);
+  doc.setFont('times','bold'); doc.setFontSize(17); col(IVORY);
+  doc.text(name, M, y+19);
+  doc.setFont('helvetica','normal'); doc.setFontSize(10); col(FAINT);
+  doc.text(dateStr, W-M, y, {align:'right'});
+  y+=46;
+
+  // Score + verdict
+  doc.setFont('times','bold'); doc.setFontSize(56); col(GOLD);
+  doc.text(st.pct+' %', M, y+34);
+  doc.setFont('helvetica','bold'); doc.setFontSize(9); col(FAINT); doc.setCharSpace(1.4);
+  doc.text('SCORE GLOBAL   ·   '+String(st.sum).replace('.',',')+' / 10 POINTS', M+3, y+50); doc.setCharSpace(0);
+
+  var bw=196, bx=W-M-bw, by=y-4, bh=54, vcol=st.pass?GREEN:RED;
+  draw(vcol); doc.setLineWidth(1.3); fill(OBS3); doc.roundedRect(bx,by,bw,bh,9,9,'FD');
+  doc.setFont('helvetica','bold'); doc.setFontSize(15); col(vcol);
+  doc.text(st.pass?'RÉUSSI':'À CONSOLIDER', bx+bw/2, by+23, {align:'center'});
+  doc.setFont('helvetica','normal'); doc.setFontSize(9); col(DIM);
+  doc.text('Seuil de réussite : 70 %', bx+bw/2, by+40, {align:'center'});
+  y+=70;
+
+  // Jauge
+  var gy=y, gh=13;
+  fill(OBS3); doc.roundedRect(M,gy,GW,gh,6.5,6.5,'F');
+  var fw=Math.max(7, GW*st.pct/100);
+  fill(st.pass?GREEN:GOLD); doc.roundedRect(M,gy,fw,gh,6.5,6.5,'F');
+  var mx=M+GW*0.7;
+  draw(IVORY); doc.setLineWidth(1.1); doc.line(mx,gy-5,mx,gy+gh+5);
+  doc.setFont('helvetica','normal'); doc.setFontSize(8); col(FAINT);
+  doc.text('0 %', M, gy+gh+15);
+  col(GOLD); doc.text('seuil 70 %', mx, gy+gh+15, {align:'center'});
+  col(FAINT); doc.text('100 %', W-M, gy+gh+15, {align:'right'});
+  y+=gh+38;
+
+  function ensure(need){
+    if(y+ (need||0) > H-64){ doc.addPage(); bgpage(); y=M+20; }
+  }
+  function sectionHead(txt, dot){
+    ensure(24);
+    fill(dot); doc.circle(M+4, y-4, 3.4, 'F');
+    doc.setFont('times','bold'); doc.setFontSize(16); col(IVORY);
+    doc.text(txt, M+16, y); y+=6;
+  }
+
+  // Points forts
+  sectionHead('Points forts', GREEN);
+  doc.setFont('helvetica','normal'); doc.setFontSize(10.5);
+  if(b.forts.length){
+    b.forts.forEach(function(t){
+      y+=17; ensure(16);
+      col(GREEN); doc.text('•', M+8, y);
+      col(DIM); var ln=doc.splitTextToSize(t, GW-30); doc.text(ln, M+22, y); y+=(ln.length-1)*13;
+    });
+  }else{
+    y+=17; col(FAINT); doc.text("Aucun item pleinement acquis pour l'instant — chaque point se travaille.", M+22, y);
+  }
+  y+=28;
+
+  // Points à revoir
+  sectionHead('Points à revoir', GOLD);
+  if(b.revoir.length){
+    b.revoir.forEach(function(o){
+      y+=18; ensure(34);
+      col(o.lvl===0.5?GOLD:RED); doc.text('•', M+8, y);
+      doc.setFont('helvetica','bold'); doc.setFontSize(10.5); col(IVORY);
+      var th=doc.splitTextToSize(o.theme+(o.lvl===0.5?'  (partiellement)':'  (à revoir)'), GW-30);
+      doc.text(th, M+22, y); y+=th.length*13;
+      doc.setFont('helvetica','normal'); doc.setFontSize(9.5); col(FAINT);
+      var tp=doc.splitTextToSize('Conseil : '+o.tip, GW-30);
+      doc.text(tp, M+22, y); y+=(tp.length-1)*12;
+    });
+  }else{
+    y+=17; col(GREEN); doc.text('Rien à signaler : préparation complète. Bravo !', M+22, y);
+  }
+
+  // Pied de page (sur chaque page)
+  var pages=doc.internal.getNumberOfPages();
+  for(var pnum=1;pnum<=pages;pnum++){
+    doc.setPage(pnum);
+    draw(OBS3); doc.setLineWidth(0.8); doc.line(M,H-46,W-M,H-46);
+    doc.setFont('helvetica','normal'); doc.setFontSize(8); col(FAINT);
+    doc.text('Centre de formation MODE 83 — Draguignan (Var)  ·  Titre pro Médiateur Numérique — RNCP 40695 · Bloc BC02  ·  Édition 2026', M, H-32);
+    col(FAINT);
+    doc.text('Auto-évaluation à visée pédagogique — ne préjuge pas de la décision du jury.', M, H-20);
+    doc.text(pnum+' / '+pages, W-M, H-20, {align:'right'});
+  }
+
+  var safe=name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+  doc.save('Bilan_Cybersecurite_'+(safe||'candidat')+'.pdf');
+});
+
+/* ---------------- Barre de progression ---------------- */
+(function(){
+  var bar=document.getElementById('progress');
+  function onScroll(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight; bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%'; }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+
+/* ---------------- Bascule clair / sombre ---------------- */
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeToggle');
+  if(!btn) return; var label=btn.querySelector('.tt-label');
+  function sync(){ var isLight=root.getAttribute('data-theme')==='light'; var next=isLight?'sombre':'clair';
+    btn.setAttribute('aria-label','Passer en mode '+next); if(label) label.textContent='Mode '+next; }
+  function apply(t,persist){ root.setAttribute('data-theme',t); if(persist){try{localStorage.setItem('theme',t);}catch(e){}} sync(); }
+  sync();
+  btn.addEventListener('click',function(){ apply(root.getAttribute('data-theme')==='light'?'dark':'light',true); });
+  try{ var mq=window.matchMedia('(prefers-color-scheme:light)');
+    var l=function(e){ var c=null; try{c=localStorage.getItem('theme');}catch(_){} if(!c){apply(e.matches?'light':'dark',false);} };
+    if(mq.addEventListener)mq.addEventListener('change',l); else if(mq.addListener)mq.addListener(l);
+  }catch(e){}
+})();
+
+/* ---------------- Réglage de la taille du texte ---------------- */
+(function(){
+  var root=document.documentElement, dec=document.getElementById('tsDec'), res=document.getElementById('tsReset'),
+      inc=document.getElementById('tsInc'), status=document.getElementById('tsStatus');
+  if(!dec||!inc) return;
+  var MIN=14,MAX=26,STEP=2,BASE=16,size=BASE;
+  try{ var s=parseInt(localStorage.getItem('textSize'),10); if(s>=MIN&&s<=MAX)size=s; }catch(e){}
+  function apply(persist){ root.style.fontSize=size+'px'; dec.disabled=(size<=MIN); inc.disabled=(size>=MAX);
+    if(status)status.textContent='Taille du texte : '+Math.round(size/BASE*100)+'%';
+    if(persist){try{localStorage.setItem('textSize',size);}catch(e){}} }
+  apply(false);
+  dec.addEventListener('click',function(){ size=Math.max(MIN,size-STEP); apply(true); });
+  inc.addEventListener('click',function(){ size=Math.min(MAX,size+STEP); apply(true); });
+  res.addEventListener('click',function(){ size=BASE; apply(true); });
+})();
+
+/* ---------------- Retour haut de page ---------------- */
+(function(){
+  var btn=document.getElementById('backToTop'); if(!btn) return;
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function toggle(){ if(window.pageYOffset>600)btn.classList.add('is-visible'); else btn.classList.remove('is-visible'); }
+  window.addEventListener('scroll',toggle,{passive:true}); toggle();
+  btn.addEventListener('click',function(){ window.scrollTo({top:0,left:0,behavior:reduce?'auto':'smooth'}); });
+})();
+</script>
+</body>
+</html>
